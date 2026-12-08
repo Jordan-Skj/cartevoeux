@@ -1,0 +1,195 @@
+:root {
+	--rouge: #98000c;
+	--texte: #5c0d12;
+	--papier: #f6f1e7;
+	--vert: #1f5a37
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box
+}
+
+body {
+	margin: 0;
+	font-family: 'Montserrat', system-ui, sans-serif;
+	background: var(--papier);
+	color: var(--texte);
+	line-height: 1.5;
+	padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom)
+}
+
+header,
+main,
+footer {
+	max-width: 480px;
+	margin: 0 auto;
+	padding: 16px 20px
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap
+}
+
+header p {
+	margin: 0
+}
+
+.logo {
+	font-family: 'Cinzel', serif;
+	font-size: 1.3rem
+}
+
+.compte {
+	background: var(--rouge);
+	color: #fff;
+	padding: 5px 12px;
+	border-radius: 99px;
+	font-size: .8rem;
+	font-weight: 600
+}
+
+h1 {
+	font-family: 'Cinzel', serif;
+	font-size: 1.9rem;
+	line-height: 1.15;
+	margin: 8px 0
+}
+
+.intro p {
+	margin: 0 0 8px
+}
+
+form {
+	display: grid;
+	gap: 8px
+}
+
+label {
+	font-weight: 600;
+	font-size: .9rem;
+	margin-top: 6px
+}
+
+input,
+select,
+textarea {
+	width: 100%;
+	font: inherit;
+	padding: 12px;
+	border: 2px solid #d9cfbf;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--texte)
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+	outline: 3px solid var(--rouge);
+	outline-offset: 2px
+}
+
+.duo {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px
+}
+
+button,
+.whatsapp,
+.voir {
+	font: inherit;
+	font-weight: 600;
+	border: 0;
+	border-radius: 10px;
+	padding: 13px;
+	cursor: pointer;
+	text-align: center;
+	text-decoration: none;
+	display: block
+}
+
+button[type=submit] {
+	background: var(--rouge);
+	color: #fff;
+	margin-top: 8px
+}
+
+.secondaire {
+	background: #eadfce;
+	color: var(--texte)
+}
+
+#resultat {
+	margin-top: 20px;
+	padding: 16px;
+	background: #fff;
+	border-radius: 12px;
+	display: grid;
+	gap: 10px
+}
+
+#resultat[hidden] {
+	display: none
+}
+
+#lien {
+	word-break: break-all;
+	font-size: .8rem;
+	margin: 0;
+	opacity: .8
+}
+
+.whatsapp {
+	background: #25d366;
+	color: #052e16
+}
+
+.voir {
+	color: var(--rouge);
+	border: 2px solid var(--rouge)
+}
+
+footer {
+	text-align: center;
+	font-size: .85rem
+}
+
+footer a {
+	color: var(--rouge);
+	font-weight: 600
+}
+
+#reponse {
+	background: #fff;
+	padding: 10px 12px;
+	border-radius: 10px;
+	margin: 4px 0 0;
+	font-size: .9rem
+}
+
+#reponse[hidden],
+#partager[hidden] {
+	display: none
+}
+
+.compteur {
+	margin: 0;
+	font-size: .8rem;
+	text-align: right;
+	opacity: .7
+}
+
+.compteur.limite {
+	color: var(--rouge);
+	opacity: 1;
+	font-weight: 600
+}

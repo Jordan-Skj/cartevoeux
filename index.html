@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Crée une carte de Noël personnalisée et envoie-la sur WhatsApp en 30 secondes.">
+	<title>NoëlCarte</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<header>
+		<p class="logo">NoëlCarte 🎄</p>
+		<p class="compte" id="compte">Plus que 18 jours avant Noël</p>
+	</header>
+	<main>
+		<section class="intro">
+			<h1>Crée ta carte de Noël en 30 secondes</h1>
+			<p>Écris ton mot, choisis un thème, envoie le lien sur WhatsApp.</p>
+		</section>
+		<section>
+			<form id="form" autocomplete="off">
+				<label for="occasion">Occasion</label>
+				<select id="occasion">
+					<option value="noel">Noël</option>
+					<option value="an" disabled>Nouvel An</option>
+					<option value="anniv" disabled>Anniversaire</option>
+					<option value="mere" disabled>Fête des mères</option>
+				</select>
+				<p id="reponse" hidden></p>
+
+				<label for="prenom">Ton prénom</label>
+				<input type="text" id="prenom" maxlength="24" required>
+
+				<label for="prenomdestinataire">Prénom du destinataire</label>
+<input type="text" id="prenomdestinataire" maxlength="200"
+	placeholder="Marie (ou plusieurs : Marie, Paul, Grâce)" required>
+<p class="aide">Pour plusieurs personnes, sépare les prénoms par une virgule (10 maximum).</p>
+				<label for="message">Ton message</label>
+				<textarea id="message" maxlength="400" rows="6" required
+					placeholder="Écris ici ton message avec tes propres mots (400 caractères maximum)"></textarea>
+				<p class="compteur" id="compteur">0 / 400 caractères</p>
+
+				<button type="submit">Créer ma carte</button>
+			</form>
+
+			<div id="resultat" hidden>
+				<p><strong>Ta carte est prête 🎁</strong></p>
+				<p id="lien"></p>
+				<button type="button" class="secondaire" id="partager" hidden>Partager…</button>
+				<button type="button" class="secondaire" id="copier">Copier le lien</button>
+				<a id="wa" class="whatsapp" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+				<a id="voir" class="voir" target="_blank">Voir ma carte</a>
+			</div>
+		</section>
+	</main>
+	<footer>
+		<p>Site créé par <a href="https://jordan-skj.github.io/jorkadev-portfolio/" target="_blank"
+				rel="noopener">Jorka.Dev</a></p>
+	</footer>
+	<script src="app.js"></script>
+</body>
+
+</html>

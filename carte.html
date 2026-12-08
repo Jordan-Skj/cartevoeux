@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<title>Une carte de Noël pour toi 🎄</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="carte.css">
+</head>
+<body>
+
+<!-- PAGE 1 : couverture -->
+<section class="cover" id="cover">
+	<canvas id="neige" aria-hidden="true"></canvas>
+
+	<svg class="ornement" viewBox="0 0 300 380" aria-hidden="true">
+		<defs>
+			<clipPath id="bal"><circle cx="150" cy="260" r="100"/></clipPath>
+			<symbol id="pin" viewBox="0 0 30 80"><polygon points="15,0 24,24 19,24 27,48 21,48 30,80 0,80 9,48 3,48 11,24 6,24"/></symbol>
+			<symbol id="cerf" viewBox="0 0 40 30"><ellipse cx="18" cy="14" rx="11" ry="5"/><path d="M27 12 L34 5 M34 5 L32 0 M34 5 L38 3 M10 17 L7 28 M24 18 L27 28" stroke-width="2" stroke-linecap="round" fill="none" stroke="currentColor"/></symbol>
+		</defs>
+		<line x1="150" y1="0" x2="150" y2="124" stroke="#fff" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round"/>
+		<circle cx="150" cy="138" r="13" fill="none" stroke="#fff" stroke-width="4"/>
+		<rect x="130" y="152" width="40" height="20" rx="3" fill="#f5f5f5"/>
+		<circle cx="150" cy="260" r="100" fill="#fff"/>
+		<g clip-path="url(#bal)" class="rouge">
+			<use href="#pin" x="56" y="300" width="26" height="70"/><use href="#pin" x="76" y="280" width="34" height="90"/>
+			<use href="#pin" x="98" y="294" width="28" height="76"/><use href="#pin" x="118" y="270" width="38" height="100"/>
+			<use href="#pin" x="140" y="286" width="32" height="84"/><use href="#pin" x="160" y="266" width="39" height="104"/>
+			<use href="#pin" x="182" y="290" width="30" height="80"/><use href="#pin" x="204" y="278" width="35" height="92"/>
+			<use href="#pin" x="224" y="302" width="26" height="68"/>
+			<circle cx="110" cy="205" r="1.6"/><circle cx="150" cy="192" r="1.6"/><circle cx="192" cy="212" r="1.6"/><circle cx="130" cy="232" r="1.4"/>
+			<circle cx="176" cy="238" r="1.4"/><circle cx="95" cy="236" r="1.4"/><circle cx="208" cy="244" r="1.4"/><circle cx="150" cy="222" r="1.2"/>
+			<path d="M92 226 q6 -11 16 -9 l9 0 q-2 9 -7 11 l-18 0z"/>
+			<use href="#cerf" x="120" y="213" width="22" height="17"/><use href="#cerf" x="146" y="209" width="24" height="18"/><use href="#cerf" x="174" y="213" width="22" height="17"/>
+		</g>
+	</svg>
+
+	<div class="texte-cover">
+		<p class="pour">Une carte pour <b id="pour">toi</b></p>
+		<h1>Joyeux Noël !</h1>
+		<p class="sous">Que la paix, l'amour et la joie illuminent vos cœurs.</p>
+	</div>
+
+	<button class="fleche" id="suite" aria-label="Ouvrir la carte">
+		<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+	</button>
+</section>
+
+<!-- PAGE 2 : la lettre -->
+<section class="lettre" id="lettre">
+	<div class="contenu">
+		<div class="annee rev" aria-hidden="true"><span class="a1">20</span><span class="a2" id="an2">27</span></div>
+		<hr class="rev">
+		<h2 class="rev" id="titre">Chaleureux Vœux</h2>
+		<div id="corps"></div>
+		<p class="rev" id="formule"></p>
+		<p class="rev signature" id="signature"></p>
+		<a class="btn rev" href="index.html">Crée ta carte aussi</a>
+		<div class="ad rev">Espace publicitaire</div>
+		<footer class="rev">Site créé par <a href="https://jordan-skj.github.io/jorkadev-portfolio/" target="_blank" rel="noopener">Jorka.Dev</a></footer>
+	</div>
+</section>
+
+<script src="carte.js"></script>
+</body>
+</html>
