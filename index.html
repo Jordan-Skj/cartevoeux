@@ -45,18 +45,15 @@
 				<textarea id="message" maxlength="400" rows="6" required
 					placeholder="Écris ici ton message avec tes propres mots (400 caractères maximum)"></textarea>
 				<p class="compteur" id="compteur">0 / 400 caractères</p>
-
+<label for="ouverture">Ouvrir la carte à partir de… (facultatif)</label>
+<input type="datetime-local" id="ouverture">
 				<button type="submit">Créer ma carte</button>
 			</form>
 
 			<div id="resultat" hidden>
-				<p><strong>Ta carte est prête 🎁</strong></p>
-				<p id="lien"></p>
-				<button type="button" class="secondaire" id="partager" hidden>Partager…</button>
-				<button type="button" class="secondaire" id="copier">Copier le lien</button>
-				<a id="wa" class="whatsapp" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
-				<a id="voir" class="voir" target="_blank">Voir ma carte</a>
-			</div>
+	<p><strong id="titreResultat">Ta carte est prête 🎁</strong></p>
+	<ul id="liste"></ul>
+</div>
 		</section>
 	</main>
 	<footer>

@@ -1,4 +1,7 @@
 :root{--rouge:#98000c;--texte:#6b0f14;--vert:#1f5a37}
+body[data-t=an]{--rouge:#0d1b3e;--texte:#1b2a5a;--vert:#8a6a1c}
+body[data-t=anniv]{--rouge:#5b2a86;--texte:#3e1a5c;--vert:#7a3aa8}
+body[data-t=mere]{--rouge:#a8325e;--texte:#6e1e3d;--vert:#a8325e}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 body{margin:0;font-family:'Montserrat',system-ui,sans-serif}
@@ -10,6 +13,12 @@ section{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:rela
 #neige{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .ornement{width:min(72vw,300px);height:auto;flex:none;transform-origin:50% 0;animation:balance 4.5s ease-in-out infinite alternate;position:relative;z-index:2}
 .ornement .rouge{fill:var(--rouge);color:var(--rouge)}
+.astuce{margin:14px 0 0;font-size:.8rem;font-weight:300;opacity:.75}
+.emoji{font-size:8.5rem;line-height:1;width:auto;margin-top:70px}
+.emoji[hidden],.emoji-lettre[hidden]{display:none}
+.emoji-lettre{font-size:5rem;line-height:1;margin-bottom:8px}
+.ornement.secoue{animation:secoue .9s ease-out}
+@keyframes secoue{0%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}70%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
 @keyframes balance{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 .texte-cover{padding:24px 24px 0;position:relative;z-index:2;animation:monte 1.2s .3s both}
 @keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -33,7 +42,10 @@ hr{border:0;height:1px;background:var(--vert);opacity:.7;margin:18px auto 22px;m
 h2{font-size:1.35rem;font-weight:600;margin:0 0 28px}
 #corps p,#formule{font-weight:600;font-size:1.02rem;line-height:1.55;margin:0 0 20px;white-space:pre-line}
 .signature{font-family:'Dancing Script',cursive;font-size:2.4rem;color:var(--vert);margin:0 0 28px}
-.btn{display:inline-block;background:var(--rouge);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px}
+.actions{display:grid;gap:10px}
+.btn{display:block;background:var(--rouge);color:#fff;text-decoration:none;font:600 1rem 'Montserrat',sans-serif;padding:13px 22px;border-radius:10px;border:0;cursor:pointer}
+.btn.clair{background:transparent;color:var(--rouge);border:2px solid var(--rouge)}
+.capture .actions,.capture .ad{display:none}
 .btn:focus-visible,footer a:focus-visible{outline:3px solid var(--vert);outline-offset:3px}
 .ad{margin:28px 0 8px;padding:16px;border:2px dashed #c9bfae;border-radius:10px;font-size:.8rem;opacity:.7}
 footer{font-size:.85rem;font-weight:300}
@@ -45,6 +57,8 @@ footer a{color:var(--rouge);font-weight:600}
 
 @media (prefers-reduced-motion:reduce){
 	html{scroll-behavior:auto}
-	.ornement,.fleche,.texte-cover{animation:none}
+	.ornement,.fleche,.texte-cover{animation:none!important}
 	.rev{transition:none;opacity:1;transform:none}
 }
+[hidden]{display:none!important}
+.decompte{margin:18px auto 0;max-width:30ch;font-weight:600;line-height:1.6;white-space:pre-line;font-variant-numeric:tabular-nums}

@@ -3,7 +3,13 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-	<title>Une carte de Noël pour toi 🎄</title>
+	<title>Tu as reçu une carte 💌</title>
+	<meta name="description" content="Quelqu'un a pensé à toi. Touche pour ouvrir ta carte.">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="💌 Tu as reçu une carte !">
+	<meta property="og:description" content="Quelqu'un a pensé à toi. Touche pour ouvrir ta carte.">
+	<meta property="og:image" content="https://TON-DOMAINE/og-image.png">
+	<meta name="twitter:card" content="summary_large_image">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -37,11 +43,14 @@
 			<use href="#cerf" x="120" y="213" width="22" height="17"/><use href="#cerf" x="146" y="209" width="24" height="18"/><use href="#cerf" x="174" y="213" width="22" height="17"/>
 		</g>
 	</svg>
+	<div class="ornement emoji" id="emoji" hidden></div>
 
 	<div class="texte-cover">
 		<p class="pour">Une carte pour <b id="pour">toi</b></p>
 		<h1>Joyeux Noël !</h1>
 		<p class="sous">Que la paix, l'amour et la joie illuminent vos cœurs.</p>
+		<p class="astuce">Touche la décoration ✨</p>
+		<p class="decompte" id="decompte" hidden></p>
 	</div>
 
 	<button class="fleche" id="suite" aria-label="Ouvrir la carte">
@@ -52,18 +61,24 @@
 <!-- PAGE 2 : la lettre -->
 <section class="lettre" id="lettre">
 	<div class="contenu">
+		<div class="emoji-lettre rev" id="emojiL" hidden></div>
 		<div class="annee rev" aria-hidden="true"><span class="a1">20</span><span class="a2" id="an2">27</span></div>
 		<hr class="rev">
 		<h2 class="rev" id="titre">Chaleureux Vœux</h2>
 		<div id="corps"></div>
 		<p class="rev" id="formule"></p>
 		<p class="rev signature" id="signature"></p>
-		<a class="btn rev" href="index.html">Crée ta carte aussi</a>
+		<div class="actions rev">
+			<a class="btn" id="repondre" href="index.html">💌 Répondre</a>
+			<button class="btn clair" id="telecharger" type="button">📥 Télécharger en image</button>
+			<a class="btn clair" href="index.html">Crée ta carte aussi</a>
+		</div>
 		<div class="ad rev">Espace publicitaire</div>
 		<footer class="rev">Site créé par <a href="https://jordan-skj.github.io/jorkadev-portfolio/" target="_blank" rel="noopener">Jorka.Dev</a></footer>
 	</div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="carte.js"></script>
 </body>
 </html>
