@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Données de la carte (lues dans le lien) ---------- */
 const pour = (q.get('pour') || 'Marie').trim();
@@ -34,32 +35,92 @@ if (!th.annee) {
 	document.querySelector('.annee').hidden = true;
 	$('emojiL').hidden = false; $('emojiL').textContent = th.emoji;
 }
-$('repondre').href = 'index.html?' + new URLSearchParams({ r: 1, a: pour, b: de, t });
 
 $('pour').textContent = pour;
 document.title = `Une carte pour ${pour} ${th.emoji}`;
 $('an2').textContent = an.slice(2);
 document.querySelector('.a1').textContent = an.slice(0, 2);
 $('titre').textContent = th.titre(an);
-$('formule').textContent = formules[q.get('f')] || formules.amitie;
-$('signature').textContent = de;
+
+/* ---------- Effet machine à écrire ---------- */
+const lettre = $('lettre');
+
+// Le texte complet est déjà dans la page (caché) : la mise en page ne bouge pas pendant la frappe
+function preparer(el, texte) {
+	el.dataset.texte = texte;
+	el.replaceChildren();
+	const v = document.createElement('span'); v.className = 'v';
+	const h = document.createElement('span'); h.className = 'h'; h.textContent = texte;
+	el.append(v, h);
+}
 
 // Le corps de la lettre : un paragraphe par ligne vide (textContent = pas de HTML injecté)
 const corps = $('corps');
-const paragraphes = [`${salut} ${pour},`, ...msg.split(/\n+/).filter(Boolean)];
-paragraphes.forEach(t => {
+[`${salut} ${pour},`, ...msg.split(/\n+/).filter(Boolean)].forEach(texte => {
 	const p = document.createElement('p');
-	p.className = 'rev';
-	p.textContent = t;
+	preparer(p, texte);
 	corps.appendChild(p);
 });
+preparer($('formule'), formules[q.get('f')] || formules.amitie);
+preparer($('signature'), de);
 
-// Délais d'apparition en cascade
+// Délais d'apparition en cascade (année, trait, titre)
 document.querySelectorAll('#lettre .rev').forEach((el, i) => el.style.setProperty('--i', i));
 
-/* ---------- Navigation : couverture -> lettre ---------- */
-const lettre = $('lettre');
-$('suite').onclick = () => lettre.scrollIntoView({ behavior: 'smooth' });
+let rapide = false, demarre = false;
+lettre.addEventListener('click', () => { rapide = true; }); // un clic affiche tout de suite
+
+function taper(el) {
+	return new Promise(fin => {
+		const texte = el.dataset.texte, v = el.querySelector('.v'), h = el.querySelector('.h');
+		let i = 0;
+		(function tick() {
+			if (reduit || rapide) i = texte.length; else i++;
+			v.textContent = texte.slice(0, i);
+			h.textContent = texte.slice(i);
+			if (i < texte.length) setTimeout(tick, 26); else fin();
+		})();
+	});
+}
+
+async function ecrire() {
+	for (const el of document.querySelectorAll('[data-texte]')) {
+		await taper(el);
+		if (!rapide && !reduit) await new Promise(r => setTimeout(r, 300));
+	}
+	lettre.classList.add('fini'); // fait apparaître les boutons
+}
+
+// Le texte se lance une seule fois, quand la page 2 devient visible
+new IntersectionObserver(([e]) => {
+	if (e.isIntersecting && !demarre) {
+		demarre = true;
+		lettre.classList.add('on');
+		setTimeout(ecrire, 1200); // laisse le temps à l'année et au titre d'apparaître
+	}
+}, { threshold: 0.35 }).observe(lettre);
+
+/* ---------- Musique + navigation couverture -> lettre ---------- */
+const musique = $('musique');
+musique.volume = 0.5;
+let veutSon = false;
+function son(on) {
+	veutSon = on;
+	if (on) musique.play().catch(() => {}); else musique.pause();
+	$('son').textContent = on ? '🔊' : '🔇';
+}
+$('suite').onclick = () => {
+	lettre.scrollIntoView({ behavior: 'smooth' });
+	$('son').hidden = false;
+	son(true); // le clic est un geste de l'utilisateur : le navigateur autorise le son
+};
+$('son').onclick = () => son(!veutSon);
+// On coupe la musique si la personne quitte la page (par exemple pour revenir sur WhatsApp)
+document.addEventListener('visibilitychange', () => {
+	if (document.hidden) musique.pause();
+	else if (veutSon) musique.play().catch(() => {});
+});
+
 /* ---------- Ouverture programmée ---------- */
 const ouv = Number(q.get('o')) || 0;
 let minuteur;
@@ -75,11 +136,9 @@ function majVerrou() {
 	$('decompte').textContent = `🔒 Cette carte s’ouvrira le ${new Date(ouv).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' })}\n${j} j ${h} h ${m} min ${s} s`;
 }
 if (ouv) { majVerrou(); minuteur = setInterval(majVerrou, 1000); }
-new IntersectionObserver(([e]) => { if (e.isIntersecting) lettre.classList.add('on'); }, { threshold: 0.35 }).observe(lettre);
 
-/* ---------- Neige sur la couverture ---------- */
+/* ---------- Neige et confettis sur la couverture ---------- */
 const cv = $('neige'), ctx = cv.getContext('2d');
-const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W, H, flocons = [], confettis = [], visible = true;
 
 function taille() {
@@ -96,13 +155,13 @@ function taille() {
 	}));
 }
 
-function dessiner(t) {
+function dessiner(temps) {
 	ctx.clearRect(0, 0, W, H);
 	ctx.fillStyle = 'rgba(255,255,255,.85)';
 	for (const f of flocons) {
 		if (!reduit) {
 			f.y += f.v * (0.5 + f.r / 3);
-			f.x += Math.sin(t / 1200 + f.ph) * 0.4;
+			f.x += Math.sin(temps / 1200 + f.ph) * 0.4;
 			if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
 		}
 		ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
@@ -131,8 +190,8 @@ function fete(e) {
 }
 document.querySelectorAll('.ornement').forEach(el => { el.style.cursor = 'pointer'; el.addEventListener('click', fete); });
 
-function boucle(t) {
-	if (visible) dessiner(t);
+function boucle(temps) {
+	if (visible) dessiner(temps);
 	if (!reduit) requestAnimationFrame(boucle);
 }
 
