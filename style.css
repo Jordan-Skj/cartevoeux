@@ -40,11 +40,9 @@ header p {
 	margin: 0
 }
 
-.logo {
-	font-family: 'Cinzel', serif;
-	font-size: 1.3rem
-}
 
+.logo{display:flex;align-items:center;gap:8px;color:var(--rouge);text-decoration:none;font-family:'Cinzel',serif;font-size:1.3rem}
+.logo-icone{width:30px;height:30px;flex:none}
 .compte {
 	background: var(--rouge);
 	color: #fff;
