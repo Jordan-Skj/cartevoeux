@@ -378,20 +378,11 @@ footer a {
 	font-variant-numeric: tabular-nums
 }
 
-.son {
-	position: fixed;
-	top: max(12px, env(safe-area-inset-top));
-	right: 12px;
-	z-index: 10;
-	width: 44px;
-	height: 44px;
-	border-radius: 50%;
-	border: 0;
-	background: rgba(255, 255, 255, .9);
-	font-size: 1.2rem;
-	cursor: pointer
-}
-
+.son{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:10;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;cursor:pointer;display:grid;place-items:center}
+.son svg{width:22px;height:22px}
+.son .off{display:none}
+.son.mute .on{display:none}
+.son.mute .off{display:block}
 .h {
 	visibility: hidden
 }

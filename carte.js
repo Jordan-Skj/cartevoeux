@@ -107,7 +107,7 @@ let veutSon = false;
 function son(on) {
 	veutSon = on;
 	if (on) musique.play().catch(() => {}); else musique.pause();
-	$('son').textContent = on ? '🔊' : '🔇';
+	$('son').classList.toggle('mute', !on);
 }
 $('suite').onclick = () => {
 	lettre.scrollIntoView({ behavior: 'smooth' });
