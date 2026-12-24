@@ -1,11 +1,11 @@
 const $ = id => document.getElementById(id);
-const q = new URLSearchParams(location.search);
+const q = new URLSearchParams(location.hash.slice(1) || location.search); // ?… : anciens liens
 const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Données de la carte (lues dans le lien) ---------- */
 const pour = (q.get('pour') || 'Marie').trim();
 const de = (q.get('de') || 'Thomas').trim();
-const salut = ['Chère', 'Cher', 'Bonjour'].includes(q.get('s')) ? q.get('s') : 'Chèr(e)';
+const salut = ['Chère', 'Cher', 'Bonjour'].includes(q.get('s')) ? q.get('s') : 'Bonjour';
 const formules = {
 	amitie: 'Avec toute mon amitié,',
 	amour: 'Avec tout mon amour,',

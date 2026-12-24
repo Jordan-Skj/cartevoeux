@@ -95,6 +95,16 @@ a:focus-visible {
 	outline-offset: 2px
 }
 
+#compte[hidden] {
+	display: none
+}
+
+.duo > div {
+	display: grid;
+	gap: 8px;
+	min-width: 0
+}
+
 .duo {
 	display: grid;
 	grid-template-columns: 1fr 1fr;

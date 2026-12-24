@@ -4,8 +4,12 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Crée une carte de Noël personnalisée et envoie-la sur WhatsApp en 30 secondes.">
-	<title>NoëlCarte</title>
+	<meta name="description" content="Crée une carte de vœux personnalisée et envoie-la sur WhatsApp en 30 secondes.">
+	<title>NoëlCarte : cartes de vœux à envoyer sur WhatsApp</title>
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="NoëlCarte : crée ta carte de vœux">
+	<meta property="og:description" content="Noël, Nouvel An ou anniversaire : écris ton mot et envoie-le sur WhatsApp.">
+	<meta property="og:image" content="https://jordan-skj.github.io/cartevoeux/src/image/og-image.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&display=swap"
@@ -22,11 +26,11 @@
 	</svg>
 	<span>NoëlCarte</span>
 </a>
-		<p class="compte" id="compte">Plus que 18 jours avant Noël</p>
+		<p class="compte" id="compte"></p>
 	</header>
 	<main>
 		<section class="intro">
-			<h1>Crée ta carte de Noël en 30 secondes</h1>
+			<h1>Crée ta carte de vœux en 30 secondes</h1>
 			<p>Écris ton mot, choisis un thème, envoie le lien sur WhatsApp.</p>
 		</section>
 		<section>
@@ -34,12 +38,11 @@
 				<label for="occasion">Occasion</label>
 				<select id="occasion">
 					<option value="noel">Noël</option>
-					<option value="an" disabled>Nouvel An</option>
-					<option value="anniv" disabled>Anniversaire</option>
+					<option value="an">Nouvel An</option>
+					<option value="anniv">Anniversaire</option>
 					<option value="mere" disabled>Fête des mères</option>
 				</select>
-				<p id="reponse" hidden></p>
-
+				
 				<label for="prenom">Ton prénom</label>
 				<input type="text" id="prenom" maxlength="24" required>
 
@@ -47,6 +50,28 @@
 <input type="text" id="prenomdestinataire" maxlength="200"
 	placeholder="Marie (ou plusieurs : Marie, Paul, Grâce)" required>
 <p class="aide">Pour plusieurs personnes, sépare les prénoms par une virgule (10 maximum).</p>
+				<div class="duo">
+					<div>
+						<label for="salut">Salutation</label>
+						<select id="salut">
+							<option>Bonjour</option>
+							<option>Chère</option>
+							<option>Cher</option>
+						</select>
+					</div>
+					<div>
+						<label for="formule">Formule de fin</label>
+						<select id="formule">
+							<option value="amitie">Avec amitié</option>
+							<option value="affection">Avec affection</option>
+							<option value="amour">Avec amour</option>
+						</select>
+					</div>
+				</div>
+
+				<label for="modele">Idée de message (facultatif)</label>
+				<select id="modele"></select>
+
 				<label for="message">Ton message</label>
 				<textarea id="message" maxlength="400" rows="6" required
 					placeholder="Écris ici ton message avec tes propres mots (400 caractères maximum)"></textarea>
